@@ -1,0 +1,21 @@
+# Python/Virtualenv leftovers
+.venv/
+.env
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Editor settings
+.idea/
+.vscode/settings.json
+
+# Test/lint caches
+.pytest_cache/
+.mypy_cache/
+.bash_history

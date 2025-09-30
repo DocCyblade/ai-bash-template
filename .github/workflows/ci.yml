@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck shfmt bats just
+      - name: Install tools (macOS)
+        if: runner.os == 'macOS'
+        run: brew install shellcheck shfmt bats-core just
+      - name: Install pre-commit
+        run: pip install pre-commit
+      - name: Format check
+        run: just fmt-check
+      - name: Lint
+        run: just lint
+      - name: Tests
+        run: just test
